@@ -1,0 +1,47 @@
+# Spring Boot 配置文件示例
+
+server:
+  port: 8001
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/test?useUnicode=true&characterEncoding=utf8&useSSL=false
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+# MyBatis Plus 配置
+mybatis-plus:
+  configuration:
+    # 开启驼峰命名转换
+    map-underscore-to-camel-case: true
+    # 日志实现
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  # Mapper XML 文件位置
+  mapper-locations: classpath*:/mapper/**/*.xml
+  # 实体类包路径
+  type-aliases-package: com.example.entity
+
+# ============================================
+# 分页配置选择（二选一，不要同时配置）
+# ============================================
+
+# 方案一：使用 MyBatis Plus 分页（推荐）
+# 不需要额外配置，只需在 MybatisPlusConfig 中配置分页插件即可
+
+# 方案二：使用 PageHelper 分页
+# 如果使用 PageHelper，取消下面的注释，并注释掉 MybatisPlusConfig 中的分页插件
+#pagehelper:
+#  # 数据库方言
+#  helper-dialect: mysql
+#  # 分页合理化参数，默认值为false
+#  # 当该参数设置为 true 时，pageNum<=0 时会查询第一页，pageNum>pages（超过总数时）会查询最后一页
+#  reasonable: true
+#  # 支持通过 Mapper 接口参数来传递分页参数
+#  support-methods-arguments: true
+#  # 为了支持startPage(Object params)方法，增加了该参数来配置参数映射
+#  params: count=countSql
+#  # 默认值为 false，当该参数设置为 true 时，如果 pageSize=0 或者 RowBounds.limit = 0 就会查询出全部的结果
+#  page-size-zero: false
+#  # 默认值为 false，当该参数设置为 true 时，使用 RowBounds 分页会进行 count 查询
+#  row-bounds-with-count: false
